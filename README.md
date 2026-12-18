@@ -8,13 +8,20 @@
 - Setup and manage multiple MC(Minecraft) servers with very low resource usage. (Runs in terminal)
 - Setup Wizard with all important settings (Version, Loader, Mods, Ram, Config and Autostart)
 - Server Manager to reconfigure settings and import your existing MCservers
-- Update server jar files and its mods/plugins
-- Setup periodic backups of your MCserver
-- Setup Reverse Proxies for Home server 
+- Update server jar files and its mods/plugins 
 - The TUI resizes to the size of you console (For Mobile ssh client)
 - Your MCservers will still run even if your remove MCserverTUI from your system
 - MCserverTUI is only needed for Setting up and managing your MC server
   
+## Extra features - Modules
+- Extra features can be added using modules:
+  - Backups-RSYNC-TUI:
+    - Setup periodic backups of your MCserver
+    - Setup Reverse Proxies for Home server
+  - Tunneling-Services
+    - Setup reverse proxies to expose to the internet
+    - via: Playit.gg, Localtonet, Telebit, FRPC/FPRS
+    
 ## Use Case
 - Use on a VPS instead of "Minecraft Server Hosting" at a way lower cost (2.2x - 4.8x cheaper)
 - Turn a old PC into a Minecraft server
@@ -122,34 +129,7 @@ $HOME/.local/state/MCserverTUI/MCserverTUI.conf
 
 *The default path is shown as example
 
-# Todo
-- [ ] Custom FRP TUI for self hosted Tunneling
-- [ ] Duplicate MCserver - Unsure if i want to implement (Because it seems like to much bloat)
-- [ ] Add log interpreter (View all info on a selected player)
-- [ ] Showcase Videos:
-  - 1. Motivation ("Selling it")
-  - 2. Turn Old PC into MCserver (Vanilla and Tunneling)
-  - 3. Java + Bedrock Crossplay MCserver (Fabric, Geyser, Floodgate)
-  - 4. Modded MCserver (Forge+Create+Terrain Mods)
-  - 5. MCserver Hub (Velocity+ Geyser+Floodgate+Via Version)
-- [ ] A memory selection script or document
-- [ ]  Be able to enter URL for collection ID and deduce the ID from the link
-- [ ]  Term utils for either mcdir or backups
-- [ ] Add .desktop file creator - Unsure if i want to implement (It would only be good for linux/BSD desktop users)
-- [ ]  unify manual-downloader and modrinth-downloader
-  - separate verion choosing
-  - More modularity
-- [ ] separate tmux management from Manage-Servers.sh
-  - start/stop mcserver
-  - Close session: A) exit, B) crtl+c, C) kill session(Ask user)
-- [ ] Add pumkinMC support
-
-# Bugs
-- [X] when mods/plugins incorecly setup, initialize minecraft server, mcserverTUI crashes together with java -> Detect and inform the user.
-- [ ] stop command does not work when the server is fabric and eula=false
-
-
-# AI policy 
+## AI policy 
 - I do not directly copy LLM generated code. 
-- AI is used however for debugging purposes. 
+- AI is used however for debugging purposes. (Google Gemini, ClaudeAi)
 - This project is not a "Copy and Paste" slop script. 

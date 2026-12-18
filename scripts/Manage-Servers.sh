@@ -424,7 +424,7 @@ while true; do
     "9" "Change: ✏️Rename or ⚠️Remove" \
     "T" "📟 Terminal Utils" \
     "0" "X  Go Back .." \
-        3>&1 1>&2 2>&3)
+        3>&1 1>&2 2>&3) || exit 0
     if [ $? -ne 0 ]; then
         echlog "X $SERVER_NAME MCserver: Menu canceled. Exiting."
         exit 0
