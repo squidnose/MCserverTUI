@@ -18,7 +18,8 @@
   - start/stop mcserver
   - Close session: A) exit, B) crtl+c, C) kill session(Ask user)
 - [ ] Add pumkinMC support
-- [ ] Add option to set default java version
+- [ ] Add BSD/MacOS support for choosing a specific Openjdk version
+- [ ] Finish addon modules
 
 # Bugs
 - [ ] stop command does not work when the server is fabric and eula=false
@@ -29,22 +30,3 @@
 - start/stop mcserver (For new-server, mange-server and backups)
 - Choose a server menu
 - Colors chooser - re-witen to also apply to BackupsRsyncTUI
-
-## TOTAL RE-DESIGHN
-- Make the base MCserverTUI aprat of the repo. 
-- Make BackupsRsyncTUI and Runneling services a module. 
-- File structure:
-    - MCserverTUI.sh
-    - setup.sh (switch to Use Lbac )
-    - scripts (The base scripts)
-    - Docs
-    - Modules
-        - Backups-RSYNC-TUI https://codeberg.org/squidnose-code/Backups-RSYNC-TUI.git
-        - Tunneling serveices https://codeberg.org/squidnose-code/Tunneling-Services.git
-        - System manager/updater (New Repo)
-        - Cronutils Add/remove cronjobs (New Repo)
-        - SSH-TUI (New Repo)
-    - settings.sh
-        - Add updater for MCserverTUI
-            - Manage modules update aswell
-        - 

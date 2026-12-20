@@ -286,14 +286,46 @@ if whiptail --title "$SERVER_NAME 🧠 run.sh?" --yesno "Replace run.sh with a f
     else
         RUN_MC_XMX=""
     fi
-#======================= run.sh 4. Confirmation =========================
-    ### Last Check
-    if whiptail --title "$SERVER_NAME 🧠 Check" --yesno "This will be the contents of run.sh:\n\n#!/usr/bin/env bash\njava $RUN_MC_XMS $RUN_MC_XMX -jar "$JAR_NAME" nogui\n\nDo you wish to continue?" "$HEIGHT" "$WIDTH" ; then
+#======================= run.sh 4. Java Version detection =========================
+    # Find out default java version
+    default_java_version=$(java -version 2>&1 | awk -F '"' 'NR==1 {print $2}') || default_java_version="none"
 
-#======================= run.sh 5. Create run.sh =========================
+    menu_options_java=()
+    menu_options_java+=("java" "Default java version: $default_java_version")
+    openjdk_versions=$(find "/usr/lib/jvm/" -maxdepth 1 -mindepth 1 -name "openjdk*" | sort) >/dev/null
+    while read -r openjdk_versions; do
+        openjdk_names=$(basename "$openjdk_versions")
+        case "$openjdk_names" in
+            openjdk8) menu_options_java+=("$openjdk_names" "Minecraft 1.16.5 and older") ;;
+            openjdk17) menu_options_java+=("$openjdk_names" "Minecraft 1.17 - 1.20.4") ;;
+            openjdk21) menu_options_java+=("$openjdk_names" "Minecraft 1.20.5 - 1.21.11") ;;
+            openjdk25) menu_options_java+=("$openjdk_names" "Minecraft 26 and Higher") ;;
+            *) ;;
+        esac
+    done <<< "$openjdk_versions"
+    ## For when there are none
+    if [ "${#menu_options_java[@]}" -eq 0 ]; then
+        error "No Java was found, install openjdk!" # This can not happen
+        return 0
+    fi
+    # user menu
+    JAVA_BIN=$(whiptail --title "$TITLE" --menu "Choose what java version to use" \
+    "$HEIGHT" "$WIDTH" "$MENU_HEIGHT" "${menu_options_java[@]}" 3>&1 1>&2 2>&3) || return 0
+    # If default java not used, then add the suffix and prefix
+    if [ ! "$JAVA_BIN" == "java" ]; then
+        JAVA_BIN="/usr/lib/jvm/$JAVA_BIN/bin/java"
+    fi
+#======================= run.sh 5. Confirmation =========================
+    ### Last Check
+    if whiptail --title "$SERVER_NAME 🧠 Check" --yesno "This will be the contents of run.sh:\n\n#!/usr/bin/env bash\n$JAVA_BIN $RUN_MC_XMS $RUN_MC_XMX -Djava.awt.headless=true -jar $JAR_NAME nogui\n\nDo you wish to continue?" "$HEIGHT" "$WIDTH" ; then
+
+#======================= run.sh 6. Create run.sh =========================
 cat > "$RUNSCRIPT" <<EOF
 #!/usr/bin/env bash
-java $RUN_MC_XMS $RUN_MC_XMX -jar "$JAR_NAME" nogui
+JAVA_BIN="$JAVA_BIN"
+RUN_MC_XMS="$RUN_MC_XMS"
+RUN_MC_XMX="$RUN_MC_XMX"
+"$JAVA_BIN" $RUN_MC_XMS $RUN_MC_XMX -Djava.awt.headless=true -jar "$JAR_NAME" nogui
 EOF
 chmod +x "$RUNSCRIPT"
 echlog "🧠 $SERVER_NAME MCserver: created run.sh for $SERVER_NAME"

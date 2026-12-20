@@ -12,6 +12,9 @@ set -euo pipefail
 ### Backup MCservers using: https://codeberg.org/squidnose-code/Backups-RSYNC-TUI
 ### Setup reverse proxy services using: https://codeberg.org/squidnose-code/Tunneling-Services
 
+clear # Clear the screen before the first menu appears.
+echo "Pre-Script output:"
+
 #============================ Basic Dependency Check ============================
 # whiptail
 if ! command -v whiptail >/dev/null 2>&1; then
@@ -31,7 +34,6 @@ checks_dirs # Check if the OS has folder parameters set
 TITLE="Main Menu - $SCRIPT_TITLE"
 
 #============================ Debug============================
-clear # Clear the screen before the first menu appears.
 echlog "=========================================="
 echlog " Debug Output, please check for any errors:"
 echlog "=========================================="
@@ -78,7 +80,7 @@ case "$CHOICE" in
     ;;
     manage_servers)
         echlog "🛠️  Running Manage Servers Script"
-        "$SCRIPT_DIR/scripts/Manage-Servers.sh"  || error "Manage Servers script - not found, this could be a sign of CORUPTION. Go into settings and re-install MCserverTUI"
+        "$SCRIPT_DIR/scripts/Manage-Servers.sh"  || error "⚠️ Manage-Servers.sh had an error, this is most likely a bug...⚠️"
     ;;
     modules)
         while true; do

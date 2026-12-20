@@ -23,7 +23,7 @@
 #============================ Variables ============================
 load_vars()
 {
-    SCRIPT_TITLE="MCserverTUI-26.12-A"
+    SCRIPT_TITLE="MCserverTUI-26.12-B"
     TITLE="$SCRIPT_TITLE" # Set default value just in case
 
     # mcservertui
@@ -202,12 +202,12 @@ checks_deps()
             local show="true"
         fi
     done
-
+show="true"
     # Check java install
     current_display+="\n\nJava:\n"
     if command -v java >/dev/null 2>&1; then
         local java_version
-        java_version=$(java --version)
+        java_version=$(java -version) || java_version="⚠️Failed to detect version⚠️"
         current_display+="\n  ✅ $java_version: [ Installed ]"
     else
         current_display+="\n  ❌ Java: Missing"
