@@ -31,6 +31,7 @@ load_vars()
     MCSERVERTUI_CONF="$LOGDIR_MCTUI/MCserverTUI.conf" # log or not, mcserver and backup locaitons
     NEWT_COLORS_FILE="$LOGDIR_MCTUI/colors.conf" # TUI colors
     LOGFILE_TUI="$LOGDIR_MCTUI/mcservertui.log" # Logs for the TUI menus
+    mkdir -p "$LOGDIR_MCTUI" ## Directory for Logs and Config files
 
     # backups-rsync-tui
     LOGDIR="$HOME/.local/state/Backups-RSYNC-TUI" # Folder for logs and configs

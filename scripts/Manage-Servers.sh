@@ -186,7 +186,8 @@ EOF
         ;;
     esac
 done
-
+MC_VERSION="$version"
+MC_LOADER="$loader"
 } #content_downloader()
 
 lsr()
@@ -310,7 +311,7 @@ STOP YOUR SERVER BEFORE CHANGING THE NAME!!!" "$HEIGHT" "$WIDTH" ; then
 {
 echlog "✏️ $SERVER_NAME MCserver: Started renaming process"
 #===================== name 1. Force Stop the old server=====================
-tmux kill-session -t "$SERVER_NAME"
+tmux kill-session -t "$SERVER_NAME" || continue
 echlog "✏️ $SERVER_NAME MCserver: Killed $SERVER_NAME tmux session"
 
 #===================== name 2.Ask for the new name =====================
